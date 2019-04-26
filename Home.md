@@ -1,1 +1,1 @@
-Welcome to the themejj wiki!
+This wiki explains how to use `themejj()` and gives examples of how it looks.
