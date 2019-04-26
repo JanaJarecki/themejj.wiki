@@ -3,9 +3,10 @@
     # install.packages("devtools")
     # install_github("janajarecki/themejj")
     library(themejj) 
-    theme_set(themejj())
+    theme_set(themejj()) # set theme globally
 
-## Boxplot
+## Lineplot
+<img src = "https://user-images.githubusercontent.com/9809311/56807721-ecf8f100-682f-11e9-925b-71745beb503e.png" width = "35%">
 
     data(mtcars)
     ggplot(mtcars, aes(mpg, wt)) +
@@ -16,17 +17,10 @@
       geom_smooth(method = lm, alpha = .2, color = "black") +
       labs(title = 'Line Plot', caption = 'Source: mtcars',
           subtitle="Miles Per Gallon and Weight")
-    # ggsave("../img/lineplot.jpg", w = 100, h = 100, unit = 'mm')
- 
-## Lineplot    
-    data(iris)
-    ggplot(iris, aes(Sepal.Length, color = Species)) +
-      geom_density() +
-      scale_color_viridis_d() +
-      labs(caption = 'Source: iris',
-          subtitle="A subtitle")
 
-## Scatterplot + Dotplot
+## Boxplot + Dotplot
+<img src = "https://user-images.githubusercontent.com/9809311/56807723-ed918780-682f-11e9-9f66-451a19b1e67d.jpg" width = "35%">
+
     data(ToothGrowth)
     ToothGrowth$dose <- as.factor(ToothGrowth$dose)
     ggplot(ToothGrowth, aes(dose, len)) +
@@ -39,10 +33,24 @@
         geom_boxplot(alpha = .1, width = .5) + 
         labs(title="Box plot + Dot plot",
           caption="Source: ToothGrowth",
+          subtitle="A subtitle")  
+
+## Densityplot
+<img src = "https://user-images.githubusercontent.com/9809311/56807725-ed918780-682f-11e9-9ac7-cba560047752.png" width = "35%">
+
+    data(iris)
+    ggplot(iris, aes(Sepal.Length, color = Species)) +
+      geom_density() +
+      scale_color_viridis_d() +
+      labs(title = "Density Plot",
+           caption = 'Source: iris',
           subtitle="A subtitle")
-    # ggsave("../img/boxplot.jpg", w = 100, h = 100, unit = 'mm')  
+
+
 
 ## Facets (facet = TRUE)
+<img src = "https://user-images.githubusercontent.com/9809311/56808053-e028cd00-6830-11e9-982d-de2c47e0ca05.jpg" width = "75%">
+
     data("midwest", package = "ggplot2")
     ggplot(midwest, aes(x=area, y=poptotal)) + 
         geom_point(aes(col=state, size=popdensity), alpha = .3) + 
@@ -57,4 +65,3 @@
         facet_wrap(~state) +
         scale_color_viridis_d() +
         themejj(facet = TRUE)
-
