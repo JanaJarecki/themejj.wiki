@@ -1,15 +1,18 @@
 This wiki explains how to use `themejj()` and gives examples of how it looks.
- # Setup
+
+# Setup
+```{r}
     # uncomment the first two lines if needed
     # install.packages("devtools")
     # install_github("janajarecki/themejj")
     library(themejj) 
     theme_set(themejj()) # set theme globally
-
+```
 
 ## Lineplot
 <img src = "https://user-images.githubusercontent.com/9809311/56807721-ecf8f100-682f-11e9-925b-71745beb503e.png" width = "30%">
 
+```{r}
     data(mtcars)
     ggplot(mtcars, aes(mpg, wt)) +
       geom_point(size = 2, 
@@ -19,10 +22,11 @@ This wiki explains how to use `themejj()` and gives examples of how it looks.
       geom_smooth(method = lm, alpha = .2, color = "black") +
       labs(title = 'Line Plot', caption = 'Source: mtcars',
           subtitle="Miles Per Gallon and Weight")
+```
 
 ## Boxplot + Dotplot
 <img src = "https://user-images.githubusercontent.com/9809311/56807723-ed918780-682f-11e9-9f66-451a19b1e67d.jpg" width = "30%">
-
+```{r}
     data(ToothGrowth)
     ToothGrowth$dose <- as.factor(ToothGrowth$dose)
     ggplot(ToothGrowth, aes(dose, len)) +
@@ -36,6 +40,7 @@ This wiki explains how to use `themejj()` and gives examples of how it looks.
         labs(title="Box plot + Dot plot",
           caption="Source: ToothGrowth",
           subtitle="A subtitle")  
+```
 
 ## Densityplot
 <img src = "https://user-images.githubusercontent.com/9809311/56807725-ed918780-682f-11e9-9ac7-cba560047752.png" width = "30%">
